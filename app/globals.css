@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Dark mode improvements */
+.dark .ProseMirror {
+  color: hsl(var(--foreground));
+}
+
+.dark .ProseMirror code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+/* Improved link styling */
+.ProseMirror a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.ProseMirror a:hover {
+  color: hsl(var(--primary) / 0.8);
+}
+
+/* Add a subtle external link indicator */
+.ProseMirror a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.2em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14'%3E%3C/path%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.6;
+  vertical-align: text-top;
+}
+
+.dark .ProseMirror a {
+  color: #68cef8;
+}
+
+.dark .ProseMirror a:hover {
+  color: #8ad8fa;
+}
+
+.dark .ProseMirror .is-empty:first-child::before {
+  color: #6b7280;
+}
+
+/* Rich Text Editor Styles */
+.ProseMirror {
+  min-height: 200px;
+  outline: none;
+  /* Add will-change to optimize rendering performance */
+  will-change: contents;
+  /* Add contain property to improve performance */
+  contain: content;
+  /* Prevent selection jumping */
+  position: relative;
+  /* Improve input performance */
+  caret-color: currentColor;
+  /* Ensure consistent line height */
+  line-height: 1.5;
+  /* Prevent text selection issues */
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Improved placeholder styling */
+.ProseMirror .is-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding: 0 1rem;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  line-height: 1.1;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ProseMirror h1 {
+  font-size: 2em;
+}
+
+.ProseMirror h2 {
+  font-size: 1.5em;
+}
+
+.ProseMirror h3 {
+  font-size: 1.3em;
+}
+
+.ProseMirror code {
+  background-color: rgba(97, 97, 97, 0.1);
+  color: #616161;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.ProseMirror pre {
+  background: #0d0d0d;
+  color: #fff;
+  font-family: "JetBrainsMono", monospace;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.ProseMirror pre code {
+  color: inherit;
+  padding: 0;
+  background: none;
+  font-size: 0.8rem;
+}
+
+/* Performance optimizations for the editor */
+.ProseMirror p {
+  margin: 0.5em 0;
+  /* Add contain property to improve performance */
+  contain: content;
+}
+
+/* Optimize rendering for large documents */
+.ProseMirror-focused {
+  /* Use hardware acceleration when focused */
+  transform: translateZ(0);
+}
+
+/* Fix for cursor jumping issues */
+.ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Ensure consistent rendering of cursor */
+.ProseMirror .selection-marker {
+  position: relative;
+  z-index: 10;
+}
+
+/* Keyboard shortcut styles */
+.shortcut-key {
+  display: inline-block;
+  padding: 2px 5px;
+  background-color: #f1f1f1;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.85em;
+  margin: 0 2px;
+}
+
+.dark .shortcut-key {
+  background-color: #333;
+  border-color: #555;
+}
+
+/* Tooltip styles for keyboard shortcuts */
+.tooltip-shortcut {
+  margin-left: 8px;
+  padding: 2px 4px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  font-size: 0.75em;
+  font-family: monospace;
+}
+
+.dark .tooltip-shortcut {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode improvements for dialogs and menus */
+.dark .dialog-content,
+.dark .dropdown-menu-content {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+
+/* Improved dark mode for inputs */
+.dark input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Dark mode for sheet content */
+.dark [data-radix-popper-content-wrapper] {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
